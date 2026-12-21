@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | 홍길동</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --line: #292524;
+        --accent: #818cf8;
+        --accent-soft: #1e1b4b;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 72px 24px 96px; }
+
+    /* Hero */
+    .hero { display: flex; gap: 28px; align-items: center; margin-bottom: 64px; }
+    .avatar {
+      flex-shrink: 0;
+      width: 112px; height: 112px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: grid; place-items: center;
+      color: #fff; font-size: 40px; font-weight: 700;
+    }
+    .hero .hello { color: var(--accent); font-weight: 600; font-size: 15px; }
+    .hero h1 { font-size: 40px; font-weight: 800; line-height: 1.25; margin: 4px 0 8px; }
+    .hero p { color: var(--muted); font-size: 17px; }
+
+    /* Sections */
+    section { margin-bottom: 56px; }
+    h2 {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intro p { font-size: 17px; margin-bottom: 14px; }
+
+    /* Info grid */
+    .info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .info div {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .info dt { font-size: 13px; color: var(--muted); }
+    .info dd { font-size: 16px; font-weight: 600; }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 14px; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    /* Timeline */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: grid; grid-template-columns: 120px 1fr; gap: 16px;
+      padding: 16px 0; border-bottom: 1px dashed var(--line);
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .timeline .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .timeline strong { display: block; font-size: 16px; }
+    .timeline span { color: var(--muted); font-size: 15px; }
+
+    /* Favorites */
+    .favs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .fav {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px;
+    }
+    .fav .emoji { font-size: 24px; }
+    .fav h3 { font-size: 15px; margin: 6px 0 2px; }
+    .fav p { font-size: 14px; color: var(--muted); }
+
+    /* Quote */
+    blockquote {
+      font-size: 20px; font-weight: 600; line-height: 1.5;
+      border-left: 4px solid var(--accent); padding: 4px 0 4px 20px;
+    }
+
+    /* Contact */
+    .contact { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact a {
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line); background: var(--surface);
+      padding: 10px 18px; border-radius: 12px; transition: border-color .15s, color .15s;
+    }
+    .contact a:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+      .hero h1 { font-size: 32px; }
+      .info, .favs { grid-template-columns: 1fr; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- 1. 첫인사 -->
+    <header class="hero">
+      <div class="avatar">홍</div>
+      <div>
+        <div class="hello">안녕하세요 👋</div>
+        <h1>저는 홍길동입니다</h1>
+        <p>호기심 많은 메이커 · 바이브코딩으로 아이디어를 현실로 만드는 중</p>
+      </div>
+    </header>
+
+    <!-- 2. 자기소개 -->
+    <section class="intro">
+      <h2>About</h2>
+      <p>새로운 걸 배우고 직접 만들어 보는 걸 좋아합니다. 요즘은 AI와 함께 코딩하는 ‘바이브코딩’에 푹 빠져서, 머릿속에만 있던 아이디어를 하나씩 웹 페이지와 작은 도구로 만들어 보고 있어요.</p>
+      <p>완벽한 결과보다 일단 시작하고 고쳐 나가는 과정을 즐기며, 만든 것을 다른 사람과 나누는 순간에 가장 큰 보람을 느낍니다.</p>
+    </section>
+
+    <!-- 3. 기본 정보 -->
+    <section>
+      <h2>Basic Info</h2>
+      <dl class="info">
+        <div><dt>이름</dt><dd>홍길동</dd></div>
+        <div><dt>사는 곳</dt><dd>서울, 대한민국</dd></div>
+        <div><dt>하는 일</dt><dd>기획자 / 메이커</dd></div>
+        <div><dt>MBTI</dt><dd>ENFP</dd></div>
+      </dl>
+    </section>
+
+    <!-- 4. 관심사 & 스킬 -->
+    <section>
+      <h2>Interests &amp; Skills</h2>
+      <div class="tags">
+        <span class="tag">바이브코딩</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">UX 디자인</span>
+        <span class="tag">AI 도구 활용</span>
+        <span class="tag">글쓰기</span>
+        <span class="tag">사진</span>
+        <span class="tag">여행</span>
+      </div>
+    </section>
+
+    <!-- 5. 걸어온 길 -->
+    <section>
+      <h2>Journey</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">2026 — 현재</div>
+          <div><strong>바이브코딩 시작</strong><span>AI와 함께 나만의 웹 페이지와 도구 만들기</span></div>
+        </li>
+        <li>
+          <div class="when">2023 — 2026</div>
+          <div><strong>○○ 회사 · 서비스 기획</strong><span>사용자 경험 개선 프로젝트 담당</span></div>
+        </li>
+        <li>
+          <div class="when">2019 — 2023</div>
+          <div><strong>○○ 대학교</strong><span>○○학 전공</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. 좋아하는 것들 -->
+    <section>
+      <h2>Favorites</h2>
+      <div class="favs">
+        <div class="fav"><div class="emoji">☕️</div><h3>음료</h3><p>아이스 아메리카노</p></div>
+        <div class="fav"><div class="emoji">📚</div><h3>책</h3><p>『어린 왕자』</p></div>
+        <div class="fav"><div class="emoji">🎧</div><h3>음악</h3><p>잔잔한 인디 & 재즈</p></div>
+      </div>
+    </section>
+
+    <!-- 7. 좌우명 -->
+    <section>
+      <h2>Motto</h2>
+      <blockquote>“일단 만들어 보자. 고치는 건 그다음이다.”</blockquote>
+    </section>
+
+    <!-- 8. 연락처 -->
+    <section>
+      <h2>Contact</h2>
+      <div class="contact">
+        <a href="mailto:hello@example.com">✉️ Email</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">📷 Instagram</a>
+      </div>
+    </section>
+
+    <footer>© 2026 홍길동 · Made with Pretendard</footer>
+  </main>
+</body>
+</html>
